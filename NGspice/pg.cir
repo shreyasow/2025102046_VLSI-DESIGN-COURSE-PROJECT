@@ -1,0 +1,69 @@
+PG
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+VDD vdd 0 1.8
+
+.subckt INV in out vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mp out in vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn out in gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+
+.ends INV
+
+.subckt XOR a b y vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+X_A a abar vdd gnd INV
+X_B b bbar vdd gnd INV
+
+Map x1 a vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mapb y abar x2 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mbp x2 b vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mbpb y bbar x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+
+Man x3 a gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Manb y abar x4 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbn y b x3 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbnb x4 bbar gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+.ends XOR
+
+.subckt AND a b out vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Map y a vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbp y b vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+Man y a x1 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbn x1 b gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+X_f y out vdd gnd INV
+
+.ends AND
+
+VA a 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+VB b 0 PULSE(0 1.8 0 10p 10p 5n 10n)
+
+XOR1 a b p vdd 0 XOR
+XAND1 a b g vdd 0 AND
+
+Cp p 0 10f
+Cg g 0 10f
+
+.tran 1p 20n
+
+.control
+run
+set curplottitle ="2025102046"
+plot v(p) v(g) v(a) v(b)
+.endc
+
+.end

@@ -1,0 +1,9 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final4bit/final4bit.sim/sim_1/synth/func/xsim/cla_tb_func_synth.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cla
+INFO: [VRFC 10-311] analyzing module flipflop
+INFO: [VRFC 10-311] analyzing module register
+INFO: [VRFC 10-311] analyzing module register_0
+INFO: [VRFC 10-311] analyzing module register_1
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final4bit/final4bit.srcs/sim_1/new/cla_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cla_tb

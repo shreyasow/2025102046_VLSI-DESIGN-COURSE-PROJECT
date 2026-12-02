@@ -1,0 +1,37 @@
+Postlayout-Inverter
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.option scale=90n
+
+VDD vdd 0 1.8
+VIN input 0 PULSE(0 1.8 0 10p 10p 5n 10n)
+
+M1000 output input vdd vdd CMOSP w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 output input gnd gnd CMOSN w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+
+C0 vdd output 0.04751f
+C2 gnd input 0.02362f
+C3 vdd output 0.00829f
+C4 input vdd 0.00234f
+C5 input output 0.03331f
+C6 gnd output 0.03244f
+C7 vdd input 0.02111f
+C9 output 0 0.10902f 
+C10 vdd 0 0.08984f 
+C11 input 0 0.22781f 
+C12 vdd 0 0.4339f 
+
+CL output 0 10f
+
+.tran 1p 20n
+
+.control
+run
+set curplottitle ="2025102046"
+plot v(output) v(input)
+.endc
+
+.end

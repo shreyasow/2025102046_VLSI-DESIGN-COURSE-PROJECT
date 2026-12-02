@@ -1,0 +1,36 @@
+XOR - Static CMOS
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+
+VDD vdd 0 1.8
+
+VA a 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+VB b 0 PULSE(0 1.8 0 10p 10p 5n 10n)
+VAbar abar 0 PULSE(1.8 0 0 10p 10p 10n 20n)
+VBbar bbar 0 PULSE(1.8 0 0 10p 10p 5n 10n)
+
+Map x1 a vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mapb y abar x2 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mbp x2 b vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mbpb y bbar x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+
+Man x3 a 0 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Manb y abar x4 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbn y b x3 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbnb x4 bbar 0 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+CL y 0 10f
+
+.tran 1p 20n
+
+.control
+run
+set curplottitle ="2025102046"
+plot v(y) 
+.endc
+
+.end

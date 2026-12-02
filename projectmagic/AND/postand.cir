@@ -1,0 +1,58 @@
+Postlayout-AND
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.option scale=90n
+
+VDD vdd 0 1.8
+VA a 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+VB b 0 PULSE(0 1.8 0 10p 10p 5n 10n)
+
+M1000 y x vdd vdd CMOSP w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 y x gnd gnd CMOSN w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1002 x b vdd vdd CMOSP w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1003 x a vdd vdd CMOSP w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1004 x b c gnd CMOSN w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1005 c a gnd gnd CMOSN w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+C0 x y 0.03331f
+C1 a b 0.06675f
+C2 inverter_0/w_n17_5# x 0.02111f
+C3 gnd c 0.09701f
+C4 x c 0.02485f
+C5 w_n4_21# a 0.09281f
+C6 vdd a 0.11726f
+C7 b c 0
+C8 vdd y 0.04751f
+C9 x gnd 0.04015f
+C10 inverter_0/w_n17_5# vdd 0.015f
+C11 gnd b 0
+C12 x b 0.03338f
+C13 x w_n4_21# 0.04396f
+C14 inverter_0/w_n17_5# y 0.00829f
+C15 x vdd 0.08918f
+C16 w_n4_21# b 0.04192f
+C17 vdd b 0.03023f
+C18 a c 0
+C19 gnd a 0.03002f
+C20 vdd w_n4_21# 0.05089f
+C21 x a 0.03072f
+C22 y gnd 0.03244f
+
+CL y 0 10f
+
+.tran 1p 20n
+
+.control
+run
+set curplottitle ="2025102046"
+plot v(a) v(b)
+plot v(y)
+.endc
+
+.end

@@ -1,0 +1,133 @@
+post-d 
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+.option scale=90n
+
+VDD vdd 0 DC 1.8
+
+VCLK clk 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+VD d 0 PWL(
++ 0n 0
++ 10n 0
++ 10.1n 1.8
++ 30n 1.8
++ 30.1n 0
++ 50n 0
++ 50.1n 1.8
++ 80n 1.8
+)
+
+M1000 out t vdd vdd CMOSP w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 out t gnd gnd CMOSN w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1002 r u gnd gnd CMOSN w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1003 t a_73_n25# r gnd CMOSN w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1004 w clk gnd gnd CMOSN w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1005 q a_1_27# e vdd CMOSP w=12 l=2
++  ad=72p pd=36u as=60p ps=34u
+M1006 u q w gnd CMOSN w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1007 e d vdd vdd CMOSP w=12 l=2
++  ad=60p pd=34u as=72p ps=36u
+M1008 u a_30_34# vdd vdd CMOSP w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1009 q d gnd gnd CMOSN w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1010 t u vdd vdd CMOSP w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+C0 w_n32_30# q 0.00858f
+C1 e q 0.04969f
+C2 vdd q 0.02066f
+C3 gnd d 0.02217f
+C4 q u 0.03096f
+C5 a_1_27# clk 0.00561f
+C6 d clk 0.01028f
+C7 w_n32_30# e 0.05053f
+C8 t w_47_3# 0.01379f
+C9 vdd w_n32_30# 0.10704f
+C10 out gnd 0.03244f
+C11 vdd e 0.17029f
+C12 t out 0.03331f
+C13 w_n32_30# u 0.01409f
+C14 inverter_0/w_n17_5# t 0.02111f
+C15 vdd u 0.07512f
+C16 gnd a_73_n25# 0.0287f
+C17 clk a_73_n25# 0.00544f
+C18 t a_73_n25# 0.00121f
+C19 a_1_27# q 0.03048f
+C20 d q 0.02975f
+C21 a_73_n25# r 0.01114f
+C22 gnd w 0.031f
+C23 w_n32_30# a_1_27# 0.0231f
+C24 w_n32_30# d 0.02727f
+C25 clk w 0.00169f
+C26 a_1_27# e 0.01372f
+C27 vdd a_1_27# 0
+C28 d e 0.01515f
+C29 vdd d 0.00279f
+C30 vdd w_47_3# 0.03369f
+C31 gnd clk 0.0909f
+C32 t gnd 0.02362f
+C33 vdd out 0.04751f
+C34 w_47_3# u 0.02724f
+C35 inverter_0/w_n17_5# vdd 0.015f
+C36 gnd r 0.031f
+C37 clk r 0.002f
+C38 a_30_34# clk 0.00431f
+C39 q w 0
+C40 t r 0.031f
+C41 gnd q 0.02065f
+C42 d a_1_27# 0.0401f
+C43 q clk 0.02981f
+C44 u w 0.031f
+C45 w_n32_30# clk 0.00509f
+C46 e clk 0
+C47 vdd clk 0
+C48 t vdd 0.10897f
+C49 inverter_0/w_n17_5# out 0.00829f
+C50 w_n32_30# a_30_34# 0.03272f
+C51 gnd u 0.02371f
+C52 u clk 0.0013f
+C53 t u 0
+C54 vdd a_30_34# 0.0166f
+C55 a_30_34# u 0.02947f
+C56 u r 0
+C57 r 0 0.03746f  
+C58 a_73_n25# 0 0.10517f  
+C59 w 0 0.04633f  
+C60 clk 0 2.55432f  
+C61 u 0 0.42584f  
+C62 a_30_34# 0 0.07168f  
+C63 q 0 0.27649f  
+C64 e 0 0.01565f  
+C65 a_1_27# 0 0.09335f  
+C66 d 0 0.29711f  
+C67 w_47_3# 0 0.47709f  
+C68 w_n32_30# 0 1.99876f  
+C69 gnd 0 0.789f  
+C70 out 0 0.10902f  
+C71 vdd 0 0.59188f  
+C72 t 0 0.37691f  
+C73 inverter_0/w_n17_5# 0 0.4339f  
+
+
+Cload out 0 10f
+
+.ic v(a)=0 v(b)=0 v(c)=0 v(out)=0
+.tran 1p 80n
+
+.control
+run
+plot v(clk) v(d) v(out)
+.endc
+
+.end

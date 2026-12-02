@@ -1,0 +1,254 @@
+
+*** Running vivado
+    with args -log cla8_2.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source cla8_2.tcl
+
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 10-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Wed Dec  2 16:01:47 2026
+# Process ID         : 996
+# Current directory  : C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.runs/synth_1
+# Command line       : vivado.exe -log cla8_2.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source cla8_2.tcl
+# Log file           : C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.runs/synth_1/cla8_2.vds
+# Journal file       : C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.runs/synth_1\vivado.jou
+# Running On         : LAPTOP-ELOS00HQ
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16989 MB
+# Swap memory        : 16989 MB
+# Total Virtual      : 33979 MB
+# Available Virtual  : 9997 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Wed Dec  2 16:01:47 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source cla8_2.tcl -notrace
+create_project: Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 593.230 ; gain = 267.969
+Command: synth_design -top cla8_2 -part xc7s50csga324-1
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7s50'
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 32488
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1337.789 ; gain = 577.809
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'cla8_2' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:94]
+INFO: [Synth 8-6157] synthesizing module 'register' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:54]
+INFO: [Synth 8-6155] done synthesizing module 'register' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:54]
+INFO: [Synth 8-6157] synthesizing module 'flipflop' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:67]
+INFO: [Synth 8-6155] done synthesizing module 'flipflop' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:67]
+INFO: [Synth 8-6157] synthesizing module 'cla_comb' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:36]
+INFO: [Synth 8-6157] synthesizing module 'pg' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'pg' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:3]
+INFO: [Synth 8-6157] synthesizing module 'carry' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'carry' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:13]
+INFO: [Synth 8-6157] synthesizing module 'sum' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:26]
+INFO: [Synth 8-6155] done synthesizing module 'sum' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:26]
+INFO: [Synth 8-6155] done synthesizing module 'cla_comb' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:36]
+INFO: [Synth 8-6157] synthesizing module 'grp' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'grp' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'cla8_2' (0#1) [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sources_1/new/cla_8_2.v:94]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 1456.801 ; gain = 696.820
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 1456.801 ; gain = 696.820
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 1456.801 ; gain = 696.820
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1456.801 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/constrs_1/new/const.xdc]
+Finished Parsing XDC File [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/constrs_1/new/const.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/constrs_1/new/const.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/cla8_2_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/cla8_2_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1523.836 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1524.000 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1524.000 ; gain = 764.020
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7s50csga324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1524.000 ; gain = 764.020
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1524.000 ; gain = 764.020
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1524.000 ; gain = 764.020
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---XORs : 
+	   2 Input      4 Bit         XORs := 5     
++---Registers : 
+	                8 Bit    Registers := 3     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 120 (col length:60)
+BRAMs: 150 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 1530.586 ; gain = 770.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:36 ; elapsed = 00:00:37 . Memory (MB): peak = 1673.738 ; gain = 913.758
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:36 ; elapsed = 00:00:37 . Memory (MB): peak = 1704.047 ; gain = 944.066
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:36 ; elapsed = 00:00:37 . Memory (MB): peak = 1704.047 ; gain = 944.066
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |BUFG |     1|
+|2     |LUT3 |     4|
+|3     |LUT5 |     8|
+|4     |LUT6 |     1|
+|5     |FDRE |    28|
+|6     |IBUF |    19|
+|7     |OBUF |    10|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:27 ; elapsed = 00:00:41 . Memory (MB): peak = 1959.367 ; gain = 1132.188
+Synthesis Optimization Complete : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 1959.367 ; gain = 1199.387
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1968.562 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1972.277 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: c3c30ab0
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+30 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:47 ; elapsed = 00:00:53 . Memory (MB): peak = 1972.277 ; gain = 1379.047
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1972.277 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.runs/synth_1/cla8_2.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file cla8_2_utilization_synth.rpt -pb cla8_2_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 16:03:01 2026...

@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+$finish called at time : 160 ns : File "C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sim_1/new/cla_8_2_tb.v" Line 34
+The simulator has terminated in an unexpected manner with exit code 1073807364.  Please review the simulation log (xsim.log) for details.

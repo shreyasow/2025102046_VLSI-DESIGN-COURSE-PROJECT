@@ -1,0 +1,30 @@
+* SPICE3 file created from xor.ext - technology: scmos
+
+.option scale=90n
+
+M1000 a_n11_45# b vdd inverter_0/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 a_n11_45# b gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1002 m1_n105_n9# a vdd inverter_1/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=0.18n ps=0.112m
+M1003 m1_n105_n9# a gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=98p ps=80u
+M1004 y a_6_76# a_n6_96# w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1005 a_n6_96# a_n11_86# vdd w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1006 a_n6_3# a gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1007 y a_6_n55# a_n6_n33# Gnd nfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1008 y b a_n6_3# Gnd nfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1009 y a a_n6_54# w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1010 a_n6_54# a_n11_45# vdd w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1011 a_n6_n33# a_n11_n8# gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+C0 w_n19_33# 0 3.41797f **FLOATING
+C1 m1_n105_n9# 0 2.34944f **FLOATING

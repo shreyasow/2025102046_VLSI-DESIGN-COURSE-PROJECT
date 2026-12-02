@@ -1,0 +1,50 @@
+TSPC CLOCK 
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+VDD vdd 0 DC 1.8
+
+VCLK clk 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+VD d 0 PWL(
++ 0n 0
++ 10n 0
++ 10.1n 1.8
++ 30n 1.8
++ 30.1n 0
++ 50n 0
++ 50.1n 1.8
++ 80n 1.8
+)
+
+Mp1 x1 d vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp2 a clk x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mn1 a d 0 0 CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Mp3 b clk vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn2 b a x2 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn3 x2 clk 0 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+Mp4 c b vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn4 c clk x3 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn5 x3 b 0 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp5 q c vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn6 q c 0 0 CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+
+Cload q 0 10f
+
+.ic v(a)=0 v(b)=0 v(c)=0 v(q)=0
+.tran 1p 80n
+
+.control
+run
+plot v(clk) v(d) v(q)
+.endc
+
+.end
+
+
+* Worst-case Clk - Q : 166.070 ps
+* 

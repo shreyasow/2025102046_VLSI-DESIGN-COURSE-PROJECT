@@ -1,0 +1,39 @@
+* SPICE3 file created from nand.ext - technology: scmos
+
+.option scale=90n
+
+M1000 inverter_0/a_n4_n11# x vdd inverter_0/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 inverter_0/a_n4_n11# x gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1002 x b vdd w_n4_21# pfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1003 x a vdd w_n4_21# pfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1004 x b c Gnd nfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1005 c a gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+C0 x inverter_0/a_n4_n11# 0.03331f
+C1 a b 0.06675f
+C2 inverter_0/w_n17_5# x 0.02111f
+C3 gnd c 0.09701f
+C4 x c 0.02485f
+C5 w_n4_21# a 0.09281f
+C6 vdd a 0.11726f
+C7 b c 0
+C8 vdd inverter_0/a_n4_n11# 0.04751f
+C9 x gnd 0.04015f
+C10 inverter_0/w_n17_5# vdd 0.015f
+C11 gnd b 0
+C12 x b 0.03338f
+C13 x w_n4_21# 0.04396f
+C14 inverter_0/w_n17_5# inverter_0/a_n4_n11# 0.00829f
+C15 x vdd 0.08918f
+C16 w_n4_21# b 0.04192f
+C17 vdd b 0.03023f
+C18 a c 0
+C19 gnd a 0.03002f
+C20 vdd w_n4_21# 0.05089f
+C21 x a 0.03072f
+C22 inverter_0/a_n4_n11# gnd 0.03244f

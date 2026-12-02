@@ -1,0 +1,211 @@
+* SPICE3 file created from c1.ext - technology: scmos
+
+.option scale=90n
+
+M1000 inverter_0/a_n4_n11# a_102_40# vdd inverter_0/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 inverter_0/a_n4_n11# a_102_40# gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1002 xor_0/a_n11_45# b vdd xor_0/inverter_0/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=0.36n ps=0.234m
+M1003 xor_0/a_n11_45# b gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=0.186n ps=0.157m
+M1004 xor_0/m1_n105_n9# a vdd xor_0/inverter_1/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=0 ps=0
+M1005 xor_0/m1_n105_n9# a gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=0 ps=0
+M1006 xor_0/y xor_0/a_6_76# xor_0/a_n6_96# xor_0/w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1007 xor_0/a_n6_96# xor_0/a_n11_86# vdd xor_0/w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1008 xor_0/a_n6_3# a gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1009 xor_0/y xor_0/a_6_n55# xor_0/a_n6_n33# Gnd nfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1010 xor_0/y b xor_0/a_n6_3# Gnd nfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1011 xor_0/y a xor_0/a_n6_54# xor_0/w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1012 xor_0/a_n6_54# xor_0/a_n11_45# vdd xor_0/w_n19_33# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1013 xor_0/a_n6_n33# xor_0/a_n11_n8# gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1014 a_97_47# nand_0/x vdd nand_0/inverter_0/w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=0 ps=0
+M1015 a_97_47# nand_0/x gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=0 ps=0
+M1016 nand_0/x b vdd nand_0/w_n4_21# pfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1017 nand_0/x a vdd nand_0/w_n4_21# pfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1018 nand_0/x b nand_0/c Gnd nfet w=6 l=2
++  ad=36p pd=24u as=30p ps=22u
+M1019 nand_0/c a gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1020 a_102_40# a_97_47# gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+M1021 a_102_40# a_193_36# a_178_15# Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1022 a_102_66# a_97_47# vdd w_87_55# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1023 a_102_40# c a_102_66# w_125_14# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+M1024 a_178_15# c gnd Gnd nfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1025 a_102_40# xor_0/y a_102_66# w_124_56# pfet w=12 l=2
++  ad=60p pd=34u as=60p ps=34u
+C0 a_97_47# w_87_55# 0.05315f
+C1 gnd nand_0/c 0.09701f
+C2 c a_178_15# 0
+C3 vdd inverter_0/w_n17_5# 0.015f
+C4 a_193_36# a_102_40# 0.03072f
+C5 a nand_0/x 0.03072f
+C6 xor_0/a_n11_45# gnd 0.0397f
+C7 b xor_0/inverter_0/w_n17_5# 0.02145f
+C8 gnd xor_0/a_n11_n8# 0.02737f
+C9 xor_0/y gnd 0.05133f
+C10 b nand_0/w_n4_21# 0.04192f
+C11 a gnd 0.25952f
+C12 xor_0/w_n19_33# xor_0/a_6_76# 0.06106f
+C13 a_102_40# inverter_0/a_n4_n11# 0.03331f
+C14 xor_0/y xor_0/a_n6_3# 0.05371f
+C15 w_125_14# a_102_40# 0.01248f
+C16 xor_0/a_n11_45# xor_0/w_n19_33# 0.06213f
+C17 vdd xor_0/a_n11_86# 0.05732f
+C18 c a_102_40# 0.05374f
+C19 b nand_0/c 0
+C20 a xor_0/a_n6_3# 0
+C21 xor_0/m1_n105_n9# xor_0/a_n11_86# 0
+C22 w_87_55# a_102_66# 0.02757f
+C23 xor_0/a_n11_45# xor_0/a_n6_n33# 0.00841f
+C24 inverter_0/w_n17_5# a_102_40# 0.02111f
+C25 xor_0/a_n11_86# xor_0/a_n6_96# 0
+C26 xor_0/w_n19_33# xor_0/y 0.07542f
+C27 xor_0/a_n11_n8# xor_0/a_n6_n33# 0.00121f
+C28 gnd nand_0/x 0.04015f
+C29 xor_0/y xor_0/a_n6_n33# 0.02546f
+C30 b xor_0/a_n11_45# 0.05152f
+C31 vdd xor_0/m1_n105_n9# 0.06778f
+C32 a xor_0/w_n19_33# 0.08825f
+C33 vdd xor_0/a_n6_96# 0.10669f
+C34 b xor_0/y 0.04249f
+C35 xor_0/y a_193_36# 0.00567f
+C36 xor_0/w_n19_33# xor_0/a_n6_54# 0.02018f
+C37 b a 0.30004f
+C38 vdd xor_0/inverter_1/w_n17_5# 0.015f
+C39 xor_0/inverter_1/w_n17_5# xor_0/m1_n105_n9# 0.00829f
+C40 w_125_14# a_102_66# 0.03118f
+C41 nand_0/inverter_0/w_n17_5# nand_0/x 0.02111f
+C42 gnd xor_0/a_n6_3# 0.031f
+C43 a_102_66# c 0.06317f
+C44 xor_0/y w_125_14# 0.00562f
+C45 vdd a_102_40# 0.00258f
+C46 b nand_0/x 0.03338f
+C47 vdd a_97_47# 0.07114f
+C48 a_178_15# a_102_40# 0.07814f
+C49 xor_0/y c 0
+C50 vdd xor_0/inverter_0/w_n17_5# 0.015f
+C51 gnd xor_0/a_n6_n33# 0.10524f
+C52 vdd nand_0/w_n4_21# 0.05089f
+C53 b gnd 0.40325f
+C54 vdd xor_0/a_6_76# 0
+C55 b xor_0/a_n6_3# 0.01821f
+C56 xor_0/m1_n105_n9# xor_0/a_6_76# 0.00679f
+C57 xor_0/a_n11_45# xor_0/a_6_n55# 0.00536f
+C58 a_97_47# a_102_40# 0
+C59 xor_0/a_6_76# xor_0/a_n6_96# 0
+C60 gnd inverter_0/a_n4_n11# 0.03244f
+C61 vdd a_102_66# 0.10737f
+C62 xor_0/y xor_0/a_6_n55# 0.02975f
+C63 vdd xor_0/a_n11_45# 0.62001f
+C64 xor_0/a_n11_45# xor_0/m1_n105_n9# 0.01875f
+C65 b xor_0/w_n19_33# 0.0042f
+C66 vdd xor_0/y 0.03001f
+C67 gnd c 0.10952f
+C68 xor_0/m1_n105_n9# xor_0/a_n11_n8# 0.00528f
+C69 xor_0/m1_n105_n9# xor_0/y 0.00108f
+C70 xor_0/a_n6_96# xor_0/y 0.06199f
+C71 vdd a 0.19371f
+C72 a xor_0/m1_n105_n9# 0.05035f
+C73 vdd xor_0/a_n6_54# 0.06199f
+C74 xor_0/inverter_1/w_n17_5# a 0.02145f
+C75 a_102_66# a_102_40# 0.12399f
+C76 a_97_47# a_102_66# 0
+C77 vdd nand_0/x 0.08918f
+C78 xor_0/y a_102_40# 0.06812f
+C79 xor_0/a_n11_45# xor_0/inverter_0/w_n17_5# 0.00829f
+C80 b c 0.01601f
+C81 gnd xor_0/a_6_n55# 0
+C82 xor_0/y xor_0/inverter_0/w_n17_5# 0
+C83 a a_102_40# 0.01057f
+C84 gnd a_178_15# 0.031f
+C85 xor_0/m1_n105_n9# gnd 0.04341f
+C86 w_124_56# a_102_40# 0.01083f
+C87 a nand_0/w_n4_21# 0.09281f
+C88 xor_0/w_n19_33# xor_0/a_n11_86# 0.04453f
+C89 w_125_14# c 0.05262f
+C90 inverter_0/w_n17_5# inverter_0/a_n4_n11# 0.00829f
+C91 a_97_47# nand_0/x 0.03331f
+C92 xor_0/a_6_76# xor_0/y 0.03998f
+C93 xor_0/a_n6_n33# xor_0/a_6_n55# 0.02308f
+C94 vdd nand_0/inverter_0/w_n17_5# 0.015f
+C95 vdd xor_0/w_n19_33# 0.08078f
+C96 b xor_0/a_n11_86# 0.00505f
+C97 xor_0/y a_102_66# 0.07153f
+C98 xor_0/m1_n105_n9# xor_0/w_n19_33# 0.0195f
+C99 a xor_0/a_6_76# 0.00328f
+C100 a nand_0/c 0
+C101 xor_0/a_n11_45# xor_0/y 0.00868f
+C102 vdd w_87_55# 0.03338f
+C103 xor_0/w_n19_33# xor_0/a_n6_96# 0.02007f
+C104 gnd a_102_40# 0.36034f
+C105 xor_0/y xor_0/a_n11_n8# 0
+C106 nand_0/w_n4_21# nand_0/x 0.04396f
+C107 a_97_47# gnd 0.05437f
+C108 b vdd 0.37777f
+C109 xor_0/a_n11_45# a 0.23796f
+C110 b xor_0/m1_n105_n9# 0.0711f
+C111 a_193_36# a_178_15# 0
+C112 a xor_0/a_n11_n8# 0.00583f
+C113 a xor_0/y 0.03412f
+C114 w_124_56# a_102_66# 0.03515f
+C115 xor_0/a_n11_45# xor_0/a_n6_54# 0
+C116 xor_0/y xor_0/a_n6_54# 0.06199f
+C117 nand_0/x nand_0/c 0.02485f
+C118 xor_0/y w_124_56# 0.05116f
+C119 a xor_0/a_n6_54# 0
+C120 vdd inverter_0/a_n4_n11# 0.04751f
+C121 nand_0/inverter_0/w_n17_5# a_97_47# 0.00829f
+C122 a_178_15# 0 0.03165f **FLOATING
+C123 a_193_36# 0 0.19434f **FLOATING
+C124 c 0 2.32471f **FLOATING
+C125 a_102_66# 0 0.24326f **FLOATING
+C126 w_125_14# 0 0.87182f **FLOATING
+C127 w_124_56# 0 0.87182f **FLOATING
+C128 w_87_55# 0 0.84068f **FLOATING
+C129 nand_0/c 0 0.03152f **FLOATING
+C130 nand_0/w_n4_21# 0 1.55682f **FLOATING
+C131 gnd 0 3.28315f **FLOATING
+C132 a_97_47# 0 0.31099f **FLOATING
+C133 vdd 0 3.29783f **FLOATING
+C134 nand_0/x 0 0.41426f **FLOATING
+C135 nand_0/inverter_0/w_n17_5# 0 0.4339f **FLOATING
+C136 xor_0/a_6_n55# 0 0.10127f **FLOATING
+C137 xor_0/a_n6_n33# 0 0.11749f **FLOATING
+C138 xor_0/a_n11_n8# 0 0.18938f **FLOATING
+C139 xor_0/a_n6_3# 0 0.04758f **FLOATING
+C140 xor_0/a_n6_54# 0 0.02521f **FLOATING
+C141 xor_0/y 0 4.1105f **FLOATING
+C142 xor_0/a_n6_96# 0 0.01261f **FLOATING
+C143 xor_0/a_6_76# 0 0.12425f **FLOATING
+C144 xor_0/a_n11_86# 0 0.09557f **FLOATING
+C145 xor_0/w_n19_33# 0 3.41797f **FLOATING
+C146 xor_0/m1_n105_n9# 0 2.34944f **FLOATING
+C147 a 0 2.52595f **FLOATING
+C148 xor_0/inverter_1/w_n17_5# 0 0.4339f **FLOATING
+C149 xor_0/a_n11_45# 0 1.16118f **FLOATING
+C150 b 0 4.41564f **FLOATING
+C151 xor_0/inverter_0/w_n17_5# 0 0.4339f **FLOATING
+C152 inverter_0/a_n4_n11# 0 0.10902f **FLOATING
+C153 a_102_40# 0 2.27032f **FLOATING
+C154 inverter_0/w_n17_5# 0 0.4339f **FLOATING

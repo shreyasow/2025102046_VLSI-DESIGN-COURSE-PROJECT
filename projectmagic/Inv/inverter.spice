@@ -1,0 +1,21 @@
+* SPICE3 file created from inverter.ext - technology: scmos
+
+.option scale=90n
+
+M1000 output input vdd w_n17_5# pfet w=6 l=2
++  ad=30p pd=22u as=30p ps=22u
+M1001 output input gnd Gnd nfet w=3 l=2
++  ad=19p pd=18u as=19p ps=18u
+C0 vdd output 0.04751f
+C1 w_n17_5# vdd 0.015f
+C2 gnd input 0.02362f
+C3 w_n17_5# output 0.00829f
+C4 input vdd 0.00234f
+C5 input output 0.03331f
+C6 gnd output 0.03244f
+C7 w_n17_5# input 0.02111f
+C8 gnd 0 0.10539f **FLOATING
+C9 output 0 0.10902f **FLOATING
+C10 vdd 0 0.08984f **FLOATING
+C11 input 0 0.22781f **FLOATING
+C12 w_n17_5# 0 0.4339f **FLOATING

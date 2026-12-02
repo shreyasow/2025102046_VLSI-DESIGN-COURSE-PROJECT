@@ -1,0 +1,23 @@
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot cla_8_2_tb_behav xil_defaultlib.cla_8_2_tb xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 1 differs from formal bit length 2 for port 'Cout' [C:/Users/ASUS/Desktop/Shreya/IIIT/2-1/VLSI/Project/final8bit2/final8bit2.srcs/sim_1/new/cla_8_2_tb.v:21]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.register
+Compiling module xil_defaultlib.flipflop
+Compiling module xil_defaultlib.pg
+Compiling module xil_defaultlib.carry
+Compiling module xil_defaultlib.sum
+Compiling module xil_defaultlib.cla_comb
+Compiling module xil_defaultlib.grp
+Compiling module xil_defaultlib.cla8_2
+Compiling module xil_defaultlib.cla_8_2_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot cla_8_2_tb_behav

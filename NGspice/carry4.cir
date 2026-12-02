@@ -1,0 +1,138 @@
+Carry - CMOS static - 4
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+VDD vdd 0 1.8
+
+VC0 c0 0 PULSE(0 1.8 0 10p 10p 2n 4n)
+VP0 p0 0 PULSE(0 1.8 0 10p 10p 4n 8n)
+VP1 p1 0 PULSE(0 1.8 0 10p 10p 6n 12n)
+VP2 p2 0 PULSE(0 1.8 0 10p 10p 8n 16n)
+VP3 p3 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+
+VG0 g0 0 PULSE(0 1.8 0 10p 10p 12n 24n)
+VG1 g1 0 PULSE(0 1.8 0 10p 10p 14n 28n)
+VG2 g2 0 PULSE(0 1.8 0 10p 10p 16n 32n)
+VG3 g3 0 PULSE(0 1.8 0 10p 10p 20n 40n)
+
+.subckt INV in out vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mp out in vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn out in gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+
+.ends INV
+
+.subckt CARRY1 p0 g0 c0 c1 vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mgp x1 g0 vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mpp c1_bar p0 x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mcp c1_bar c0 x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+
+Mgn c1_bar g0 gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Mpn c1_bar p0 x2 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mcn x2 c0 gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+X_A c1_bar c1 vdd gnd INV
+
+.ends CARRY1
+
+X_C1 p0 g0 c0 c1 vdd 0 CARRY1
+
+.subckt CARRY2 p0 p1 g0 g1 c0 c2 vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mg1p x1 g1 vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp1p c2_bar p1 x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mg0p x2 g0 x1 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mp0p c2_bar p0 x2 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mc0p c2_bar c0 x2 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+
+Mg1n c2_bar g1 gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Mp1n c2_bar p1 x3 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mg0n x3 g0 gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp0n x3 p0 x4 gnd CMOSN W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mc0n x4 c0 gnd gnd CMOSN W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+
+X_B c2_bar c2 vdd gnd INV
+
+.ends CARRY2
+
+X_C2 p0 p1 g0 g1 c0 c2 vdd 0 CARRY2
+
+.subckt CARRY3 p0 p1 p2 g0 g1 g2 c0 c3 vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mg2p x1 g2 vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp2p c3_bar p2 x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mg1p x2 g1 x1 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mp1p c3_bar p1 x2 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mg0p x3 g0 x2 vdd CMOSP W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+Mp0p c3_bar p0 x3 vdd CMOSP W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+Mc0p c3_bar c0 x3 vdd CMOSP W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+
+Mg2n c3_bar g2 gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Mp2n c3_bar p2 x4 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mg1n x4 g1 gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp1n3 x4 p1 x5 gnd CMOSN W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mg0n x5 g0 gnd gnd CMOSN W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp0n x5 p0 x6 gnd CMOSN W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mc0n x6 c0 gnd gnd CMOSN W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+
+X_C c3_bar c3 vdd gnd INV
+
+.ends CARRY3
+
+X_C3 p0 p1 p2 g0 g1 g2 c0 c3 vdd 0 CARRY3
+
+.subckt CARRY4 p0 p1 p2 p3 g0 g1 g2 g3 c0 c4 vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mg3p x1 g3 vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp3p c4_bar p3 x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mg2p x2 g2 x1 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mp2p c4_bar p2 x2 vdd CMOSP W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mg1p x3 g1 x2 vdd CMOSP W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+Mp1p c4_bar p1 x3 vdd CMOSP W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+Mg0p x4 g0 x3 vdd CMOSP W={32*WN} L={L} AS={32*WN*L} AD={32*WN*L} PS={2*(32*WN+L)} PD={2*(32*WN+L)}
+Mp0p c4_bar p0 x4 vdd CMOSP W={32*WN} L={L} AS={32*WN*L} AD={32*WN*L} PS={2*(32*WN+L)} PD={2*(32*WN+L)}
+Mc0p c4_bar c0 x4 vdd CMOSP W={32*WN} L={L} AS={32*WN*L} AD={32*WN*L} PS={2*(32*WN+L)} PD={2*(32*WN+L)}
+
+Mg3n c4_bar g3 gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Mp3n c4_bar p3 x5 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mg2n x5 g2 gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp2n x5 p2 x6 gnd CMOSN W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mg1n x6 g1 gnd gnd CMOSN W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp1n x6 p1 x7 gnd CMOSN W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mg0n x7 g0 gnd gnd CMOSN W={8*WN} L={L} AS={8*WN*L} AD={8*WN*L} PS={2*(8*WN+L)} PD={2*(8*WN+L)}
+Mp0n x7 p0 x8 gnd CMOSN W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+Mc0n x8 c0 gnd gnd CMOSN W={16*WN} L={L} AS={16*WN*L} AD={16*WN*L} PS={2*(16*WN+L)} PD={2*(16*WN+L)}
+
+X_D c4_bar c4 vdd gnd INV
+
+.ends CARRY4
+
+X_C4 p0 p1 p2 p3 g0 g1 g2 g3 c0 c4 vdd 0 CARRY4
+
+Cload4 c4 0 20f
+Cload3 c3 0 20f
+Cload2 c2 0 20f
+Cload1 c1 0 20f
+
+.tran 1p 80n
+
+.control
+run
+plot  v(c1)
+.endc
+
+.end

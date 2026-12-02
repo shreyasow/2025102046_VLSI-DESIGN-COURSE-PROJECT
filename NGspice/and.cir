@@ -1,0 +1,42 @@
+AND - Static CMOS
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+VDD vdd 0 1.8
+
+.subckt INV in out vdd gnd
+.param WN=0.24u
+.param L=0.18u
+
+Mp out in vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn out in gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+
+.ends INV
+
+VA a 0 PULSE(0 1.8 0 10p 10p 10n 20n)
+VB b 0 PULSE(0 1.8 0 10p 10p 5n 10n)
+X_A a abar vdd 0 INV
+X_B b bbar vdd 0 INV
+
+Map y a vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbp y b vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+Man y a x1 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mbn x1 b 0 0 CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+
+X_f y ybar vdd 0 INV
+
+CL ybar 0 10f
+
+.tran 1p 20n
+
+.control
+run
+set curplottitle ="2025102046"
+plot v(ybar) v(a) v(b)
+.endc
+
+.end

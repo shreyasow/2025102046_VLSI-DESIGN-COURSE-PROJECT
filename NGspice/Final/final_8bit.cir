@@ -1,0 +1,172 @@
+8 bit final
+
+.include TSMC_180nm.txt
+.param VDD=1.8
+.param WN=0.24u
+.param L=0.18u
+
+VDD vdd 0 1.8
+
+* A = 0x00 initially, then 0x0F, 0x0F, 0xF0
+VA0 a0 0 PWL(0n 0 30n 0 30.1n 1.8 110n 1.8 110.1n 0 150n 0)
+VA1 a1 0 PWL(0n 0 30n 0 30.1n 1.8 110n 1.8 110.1n 0 150n 0)
+VA2 a2 0 PWL(0n 0 30n 0 30.1n 1.8 110n 1.8 110.1n 0 150n 0)
+VA3 a3 0 PWL(0n 0 30n 0 30.1n 1.8 110n 1.8 110.1n 0 150n 0)
+VA4 a4 0 PWL(0n 0 110n 0 110.1n 1.8 150n 1.8)
+VA5 a5 0 PWL(0n 0 110n 0 110.1n 1.8 150n 1.8)
+VA6 a6 0 PWL(0n 0 110n 0 110.1n 1.8 150n 1.8)
+VA7 a7 0 PWL(0n 0 110n 0 110.1n 1.8 150n 1.8)
+
+* B = 0x00 initially, then 0x01, 0x01, 0x10
+VB0 b0 0 PWL(0n 0 30n 0 30.1n 1.8 150n 1.8)
+VB1 b1 0 DC 0
+VB2 b2 0 DC 0
+VB3 b3 0 DC 0
+VB4 b4 0 PWL(0n 0 110n 0 110.1n 1.8 150n 1.8)
+VB5 b5 0 DC 0
+VB6 b6 0 DC 0
+VB7 b7 0 DC 0
+
+VCIN cin 0 DC 0
+VCLK clk 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+* 0 = 8-bit mode; 1 = dual 4-bit mode
+VMODE simd_mode 0 PWL(0n 0 70n 0 70.1n 1.8 150n 1.8)
+
+XA0 a0 clk areg0 vdd 0 TSPC_DFF
+XA1 a1 clk areg1 vdd 0 TSPC_DFF
+XA2 a2 clk areg2 vdd 0 TSPC_DFF
+XA3 a3 clk areg3 vdd 0 TSPC_DFF
+XA4 a4 clk areg4 vdd 0 TSPC_DFF
+XA5 a5 clk areg5 vdd 0 TSPC_DFF
+XA6 a6 clk areg6 vdd 0 TSPC_DFF
+XA7 a7 clk areg7 vdd 0 TSPC_DFF
+XB0 b0 clk breg0 vdd 0 TSPC_DFF
+XB1 b1 clk breg1 vdd 0 TSPC_DFF
+XB2 b2 clk breg2 vdd 0 TSPC_DFF
+XB3 b3 clk breg3 vdd 0 TSPC_DFF
+XB4 b4 clk breg4 vdd 0 TSPC_DFF
+XB5 b5 clk breg5 vdd 0 TSPC_DFF
+XB6 b6 clk breg6 vdd 0 TSPC_DFF
+XB7 b7 clk breg7 vdd 0 TSPC_DFF
+XCIN cin clk cinreg vdd 0 TSPC_DFF
+XMODE simd_mode clk mode_reg vdd 0 TSPC_DFF
+
+XCLA0 areg0 areg1 areg2 areg3 breg0 breg1 breg2 breg3 cinreg s0 s1 s2 s3 cout_lo vdd 0 CLA4
+
+XMODEINV mode_reg mode_regb vdd 0 INV
+XGATEN cout_lo mode_regb gatebar vdd 0 NAND2
+XGATE gatebar cin_regb vdd 0 INV
+XCLA1 areg4 areg5 areg6 areg7 breg4 breg5 breg6 breg7 cin_regb s4 s5 s6 s7 cout_hi vdd 0 CLA4
+
+XS0 s0 clk sum0 vdd 0 TSPC_DFF
+XS1 s1 clk sum1 vdd 0 TSPC_DFF
+XS2 s2 clk sum2 vdd 0 TSPC_DFF
+XS3 s3 clk sum3 vdd 0 TSPC_DFF
+XS4 s4 clk sum4 vdd 0 TSPC_DFF
+XS5 s5 clk sum5 vdd 0 TSPC_DFF
+XS6 s6 clk sum6 vdd 0 TSPC_DFF
+XS7 s7 clk sum7 vdd 0 TSPC_DFF
+XCOUT0 cout_lo clk cout0 vdd 0 TSPC_DFF
+XCOUT1 cout_hi clk cout1 vdd 0 TSPC_DFF
+
+.subckt INV in out vdd gnd
+Mp out in vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn out in gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+.ends INV
+
+.subckt NAND2 a b y vdd gnd
+Mp1 y a vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp2 y b vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn1 y a n1 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn2 n1 b gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+.ends NAND2
+
+.subckt AND2 a b y vdd gnd
+XN a b nb vdd gnd NAND2
+XI nb y vdd gnd INV
+.ends AND2
+
+.subckt OR2 a b y vdd gnd
+XI1 a ab vdd gnd INV
+XI2 b bb vdd gnd INV
+XN ab bb y vdd gnd NAND2
+.ends OR2
+
+.subckt XOR2 a b y vdd gnd
+XI1 a an vdd gnd INV
+XI2 b bn vdd gnd INV
+XN1 a bn t1 vdd gnd NAND2
+XN2 an b t2 vdd gnd NAND2
+XN3 t1 t2 y vdd gnd NAND2
+.ends XOR2
+
+.subckt CLA4 a0 a1 a2 a3 b0 b1 b2 b3 ci s0 s1 s2 s3 co vdd gnd
+XX0 a0 b0 p0 vdd gnd XOR2
+XX1 a1 b1 p1 vdd gnd XOR2
+XX2 a2 b2 p2 vdd gnd XOR2
+XX3 a3 b3 p3 vdd gnd XOR2
+XA0 a0 b0 g0 vdd gnd AND2
+XA1 a1 b1 g1 vdd gnd AND2
+XA2 a2 b2 g2 vdd gnd AND2
+XA3 a3 b3 g3 vdd gnd AND2
+
+X01 p0 ci t01 vdd gnd AND2
+XO1 g0 t01 c1 vdd gnd OR2
+
+X20 p1 g0 t20 vdd gnd AND2
+X21 p1 p0 t21 vdd gnd AND2
+X22 t21 ci t22 vdd gnd AND2
+XO20 g1 t20 u20 vdd gnd OR2
+XO21 u20 t22 c2 vdd gnd OR2
+
+X30 p2 g1 t30 vdd gnd AND2
+X31 p2 p1 t31 vdd gnd AND2
+X32 t31 g0 t32 vdd gnd AND2
+X33 t31 p0 t33 vdd gnd AND2
+X34 t33 ci t34 vdd gnd AND2
+XO30 g2 t30 u30 vdd gnd OR2
+XO31 u30 t32 u31 vdd gnd OR2
+XO32 u31 t34 c3 vdd gnd OR2
+
+X40 p3 g2 t40 vdd gnd AND2
+X41 p3 p2 t41 vdd gnd AND2
+X42 t41 g1 t42 vdd gnd AND2
+X43 t41 p1 t43 vdd gnd AND2
+X44 t43 g0 t44 vdd gnd AND2
+X45 t43 p0 t45 vdd gnd AND2
+X46 t45 ci t46 vdd gnd AND2
+XO40 g3 t40 u40 vdd gnd OR2
+XO41 u40 t42 u41 vdd gnd OR2
+XO42 u41 t44 u42 vdd gnd OR2
+XO43 u42 t46 co vdd gnd OR2
+
+XSUM0 p0 ci s0 vdd gnd XOR2
+XSUM1 p1 c1 s1 vdd gnd XOR2
+XSUM2 p2 c2 s2 vdd gnd XOR2
+XSUM3 p3 c3 s3 vdd gnd XOR2
+.ends CLA4
+
+.subckt TSPC_DFF d clk q vdd gnd
+Mp1 x1 d vdd vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mp2 a clk x1 vdd CMOSP W={4*WN} L={L} AS={4*WN*L} AD={4*WN*L} PS={2*(4*WN+L)} PD={2*(4*WN+L)}
+Mn1 a d gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Mp3 b clk vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn2 b a x2 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn3 x2 clk gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp4 c b vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn4 c clk x3 gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn5 x3 b gnd gnd CMOSN W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mp5 q c vdd vdd CMOSP W={2*WN} L={L} AS={2*WN*L} AD={2*WN*L} PS={2*(2*WN+L)} PD={2*(2*WN+L)}
+Mn6 q c gnd gnd CMOSN W={WN} L={L} AS={WN*L} AD={WN*L} PS={2*(WN+L)} PD={2*(WN+L)}
+Cq q gnd 10f
+.ends TSPC_DFF
+
+.tran 10p 150n
+.control
+run
+plot v(simd_mode) v(a0) v(b0) v(cin)
+plot v(sum0) v(sum1) v(sum2) v(sum3) v(sum4) v(sum5) v(sum6) v(sum7)
+plot v(cout0) v(cout1)
+.endc
+.end
